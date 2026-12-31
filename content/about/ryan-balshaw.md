@@ -19,13 +19,11 @@ I'm an AI Scientist and MLOps engineer at [Kriterion](https://kriterion.ai/), wh
 
 I trained as a mechanical engineer at the University of Pretoria before moving into industry. What I enjoy most is the space where analytical rigour meets pragmatic engineering — turning noisy, real-world sensor measurements into production systems that people can rely on.
 
-<!-- TODO(cv-link): Wire up the "Get my CV" download button once the hosted CV URL is ready:
 <p class="mt-3">
-  <a class="btn btn-accent" href="REPLACE_WITH_CV_URL" target="_blank" rel="noopener noreferrer">
+  <a class="btn btn-accent" href="https://tinyurl.com/ryan-balshaw-cv" target="_blank" rel="noopener noreferrer">
     <i class="bi bi-file-earmark-arrow-down me-2" aria-hidden="true"></i>Get my CV
   </a>
 </p>
--->
 
 ### What posts have I written?
 
