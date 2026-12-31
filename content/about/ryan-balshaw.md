@@ -51,9 +51,9 @@ My PhD in Mechanical Engineering at the University of Pretoria (supervised by Pr
 
 ### Current interests
 
-Outside of engineering and machine learning, I spend most of my free time on:
+Outside of engineering and machine learning, here's what keeps me busy:
 
-- **Running** — Getting out on the road or trails to clear my head and stay active.
-- **Film photography** — Shooting analogue film and enjoying the slower, more deliberate process behind every frame.
-- **Dogs** — Spending time with dogs whenever I get the chance.
-- **Plants and horticulture** — Growing and looking after plants, and learning more about horticulture along the way.
+- **Running** — Aiming towards the Two Oceans Ultra in 2027.
+- **Film photography** — Perpetually learning the best ways to mess up a roll of film.
+- **Dogs** — Currently supporting three rescues.
+- **Plants and horticulture** — Trying to figure out what I like and dislike.
