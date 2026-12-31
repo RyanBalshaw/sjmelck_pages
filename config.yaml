@@ -101,7 +101,7 @@ menu:
       url: 'about/the-origins-of-sjmelck'
   ryan_social:
     - identifier: 'description'
-      name: "PhD Candidate at the University of Pretoria"
+      name: "AI Scientist working on predictive maintenance and MLOps"
       weight: 20
     - name: 'Github'
       url: "https://github.com/RyanBalshaw/"
