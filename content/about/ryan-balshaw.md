@@ -13,13 +13,11 @@ build:
 
 Welcome to the landing page of Ryan Balshaw.
 
-### Who is Ryan Balshaw?
+### About me
 
-I'm an AI Scientist and MLOps engineer at [Kriterion](https://kriterion.ai/), where I build and productionise machine learning systems for industrial asset telemetry and predictive maintenance. Day to day that spans latent-variable and anomaly-detection models running daily across tens of thousands of telecom and power assets, time-series forecasting for planned preventative maintenance, internal ML tooling and pipelines on GCP, and interactive dashboards that help operators inspect and trust model decisions.
+I'm an AI Scientist and MLOps engineer at [Kriterion](https://kriterion.ai/), where I build and productionise machine learning systems for industrial asset telemetry and predictive maintenance. Day to day that spans asset health and anomaly-detection models running across tens of thousands of telecom and power assets, time-series forecasting for planned preventative maintenance, ML pipelines and internal tooling on GCP, and operator-facing dashboards that make model decisions interpretable.
 
-Before that I did my PhD in Mechanical Engineering at the University of Pretoria, supervised by Prof. Stephan Heyns, Prof. D. Nico Wilke and Dr. Stephan Schmidt. My research focused on unsupervised learning and latent-variable models for vibration-based gearbox fault diagnosis, alongside several years teaching postgraduate condition monitoring, computational mechanics and Python.
-
-What connects the two is the gap between a neat mathematical idea and something that actually holds up on real machines. Whether in research or production, the problems I enjoy most sit where signal processing, statistical learning and pragmatic engineering meet — turning noisy, non-stationary measurements into decisions people can act on.
+I trained as a mechanical engineer at the University of Pretoria before moving into industry. What I enjoy most is the space where analytical rigour meets pragmatic engineering — turning noisy, real-world sensor measurements into production systems that people can rely on.
 
 <!-- TODO(cv-link): Wire up the "Get my CV" download button once the hosted CV URL is ready:
 <p class="mt-3">
@@ -31,12 +29,18 @@ What connects the two is the gap between a neat mathematical idea and something 
 
 ### What posts have I written?
 
-- **Signal processing and vibration analysis**, starting with an intuitive visual guide to [the Fourier transform and DFT](/sjmelck_pages/blog/the-fourier-transform-explained/) and continuing with [time synchronous averaging and computed order tracking](/sjmelck_pages/blog/the-tsa-and-cot-explained/).
-- **Machine learning from first principles**, including a ground-up derivation and Python implementation of [logistic regression](/sjmelck_pages/blog/logistic-regression/), covering log-odds, regularisation, analytical gradients and Hessians, and the multinomial case.
+#### Signal processing and vibration analysis
+
+- [The Fourier transform: Explained](https://ryanbalshaw.github.io/sjmelck_pages/blog/the-fourier-transform-explained/) — An intuitive walkthrough of the Fourier transform and discrete Fourier transform (DFT), built from wrapping a signal around a circle to find its centre of mass.
+- [Time synchronous averaging and computed order tracking: Explained](https://ryanbalshaw.github.io/sjmelck_pages/blog/the-tsa-and-cot-explained/) — A practical guide to TSA and COT for vibration analysis, with step-by-step procedures and toy-signal examples.
+
+#### Machine learning
+
+- [Logistic Regression from the ground up](https://ryanbalshaw.github.io/sjmelck_pages/blog/logistic-regression/) — A first-principles derivation and Python implementation covering model formulation, log-odds interpretation, regularisation, analytical gradients and Hessians, and the multinomial case.
 
 ### What are my research contributions?
 
-My research explores unsupervised learning, temporally-preserving latent-variable models and spectral regularisation for vibration-based condition monitoring. Full publication details are also on [Google Scholar](https://scholar.google.com/citations?user=khOBHoIAAAAJ) and [ORCID](https://orcid.org/0000-0001-5684-194X).
+My PhD in Mechanical Engineering at the University of Pretoria (supervised by Prof. Stephan Heyns, Prof. D. Nico Wilke and Dr. Stephan Schmidt) focused on unsupervised learning, temporally-preserving latent-variable models and spectral regularisation for vibration-based gearbox fault diagnosis. Full publication details are also on [Google Scholar](https://scholar.google.com/citations?user=khOBHoIAAAAJ) and [ORCID](https://orcid.org/0000-0001-5684-194X).
 
 - PhD thesis (2023): [Latent approaches for unsupervised learning-based methodologies in gearbox fault diagnosis applications](https://hdl.handle.net/2263/95485)
 - Balshaw, Heyns, Wilke and Schmidt (2025): [Spectrally regularised LVMs: A spectral regularisation framework for latent variable models designed for single-channel applications](https://doi.org/10.1016/j.softx.2025.102187) (*SoftwareX*)
@@ -45,18 +49,11 @@ My research explores unsupervised learning, temporally-preserving latent-variabl
 - Balshaw, Heyns, Wilke and Schmidt (2022): [Importance of temporal preserving latent analysis for latent variable models in fault diagnostics of rotating machinery](https://doi.org/10.1016/j.ymssp.2021.108663) (*Mechanical Systems and Signal Processing*)
 - Balshaw, Heyns, Wilke and Schmidt (2022): [Learning-based methods for vibration-based condition monitoring](https://doi.org/10.1007/978-3-030-85584-0_8) (*Modelling and Simulation of Complex Systems for Sustainable Energy Efficiency*, Springer)
 
-### What side-projects are worth mentioning?
+### Current interests
 
-Most of my side-projects come from either packaging research into usable code, re-implementing methods to understand them properly, or tinkering with small personal tools:
+Outside of engineering and machine learning, I spend most of my free time on:
 
-| Project | What it does |
-|---|---|
-| [spectrally-regularised-LVMs](https://github.com/RyanBalshaw/spectrally-regularised-LVMs) | Open-source Python package (published in *SoftwareX*) for spectral regularisation of linear latent variable models on single-channel time-series data |
-| [sjmelck_pages](https://github.com/RyanBalshaw/sjmelck_pages) | This blog — co-founded with Douw Marx and maintained as a Hugo site with a marimo-to-Markdown publishing workflow |
-| [random-paper-implementations](https://github.com/RyanBalshaw/random-paper-implementations) | Paper summaries and code implementations of vibration-based condition monitoring methodologies |
-| [NotYourAverageRaspberryPiRepo](https://github.com/RyanBalshaw/NotYourAverageRaspberryPiRepo) | Raspberry Pi tinkering, including a Strava latest-activity map plotter for a visual kiosk display |
-| [Nonlinear_ICA_implementations](https://github.com/RyanBalshaw/Nonlinear_ICA_implementations) | PyTorch implementations of nonlinear ICA methods (Permutation Contrastive Learning and iVAE) |
-| [my-latex-presentation-template](https://github.com/RyanBalshaw/my-latex-presentation-template) | Customisable LaTeX Beamer presentation template designed to be added to projects as a git submodule |
-| [MEV781_Tutorials](https://github.com/RyanBalshaw/MEV781_Tutorials) | Postgraduate vibration-based condition monitoring tutorials in Jupyter notebooks (where several Sjmelck posts started) |
-
-If you spot a mistake in one of my posts, or want to chat about condition monitoring, MLOps, or anything else here, my GitHub, LinkedIn and email are on this page.
+- **Running** — Getting out on the road or trails to clear my head and stay active.
+- **Film photography** — Shooting analogue film and enjoying the slower, more deliberate process behind every frame.
+- **Dogs** — Spending time with dogs whenever I get the chance.
+- **Plants and horticulture** — Growing and looking after plants, and learning more about horticulture along the way.
