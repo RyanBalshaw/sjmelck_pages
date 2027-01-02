@@ -201,6 +201,48 @@ samp {
   margin: 1.25rem 0 1.75rem;
 }
 
+.profile-actions:first-child {
+  margin-top: 0;
+}
+
+.profile-archive {
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.profile-archive > summary {
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-archive[open] > summary {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-archive__disclaimer {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  color: var(--text-muted);
+  background: rgba(var(--accent-rgb), 0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.92rem;
+}
+
+.profile-archive__body > :last-child {
+  margin-bottom: 0;
+}
+
+.profile-archive .table {
+  --bs-table-bg: transparent;
+}
+
 .profile-cta {
   display: inline-flex;
   align-items: center;

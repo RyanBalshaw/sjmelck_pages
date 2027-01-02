@@ -129,6 +129,9 @@ menu:
     - identifier: 'description'
       name: "Data scientist working on Bayesian modelling and causal inference"
       weight: 20
+    - name: Blog
+      url: "https://johannbouwer.github.io/"
+      pre: "<i class='bi bi-globe2 socialIcon' title='Personal blog'></i>"
     - name: Github
       url: "https://github.com/JohannBouwer/"
       pre: "<i class='bi bi-github socialIcon'></i>"

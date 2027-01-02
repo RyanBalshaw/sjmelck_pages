@@ -10,6 +10,21 @@ build:
   render: always
 ---
 
+<p class="profile-actions">
+  <a class="profile-cta" href="https://johannbouwer.github.io/" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-globe2" aria-hidden="true"></i>
+    <span>View my blog</span>
+    <i class="bi bi-arrow-up-right profile-cta__arrow" aria-hidden="true"></i>
+  </a>
+</p>
+
+<details class="profile-archive">
+  <summary>Archived "About me" (may be out of date)</summary>
+  <div class="profile-archive__body">
+    <p class="profile-archive__disclaimer">
+      <strong>Note:</strong> This "About me" section is archived and may be out of date. For the latest bio and posts, visit <a href="https://johannbouwer.github.io/" target="_blank" rel="noopener noreferrer">johannbouwer.github.io</a>.
+    </p>
+
 Welcome to the landing page of Johann Bouwer.
 
 ### Who is Johann Bouwer?
@@ -22,9 +37,9 @@ The two have more in common than you might think. In both, you have a model that
 
 ### What do I write about?
 
-- **Making decisions with uncertainty**, for example [how many croissants a bakery should bake](/sjmelck_pages/blog/stocking-with-uncertainty/).
-- **Bayesian statistics**, for example [survival analysis in PyMC](/sjmelck_pages/blog/bayesian-survival-analysis-in-pymc/).
-- **Optimisation and surrogate models**, starting with [radial basis functions](/sjmelck_pages/blog/rbf-models/) and leading up to [the arch from my PhD](/sjmelck_pages/blog/design-sensitivities-with-fem2d/).
+- **Making decisions with uncertainty**, for example [how many croissants a bakery should bake](https://johannbouwer.github.io/posts/stocking-with-uncertainty/).
+- **Bayesian statistics**, for example [survival analysis in PyMC](https://johannbouwer.github.io/posts/bayesian-survival-analysis-in-pymc/).
+- **Optimisation and surrogate models**, starting with [radial basis functions](/sjmelck_pages/blog/rbf-models/) and leading up to [the arch from my PhD](https://johannbouwer.github.io/posts/design-sensitivities-with-fem2d/).
 
 ### What have I built?
 
@@ -44,3 +59,6 @@ I like to understand a method by building it, so most of these started as learni
 - Bouwer, Kok and Wilke (2023): [Challenges and solutions to arc-length controlled structural shape design problems](https://doi.org/10.1080/15397734.2021.1950549)
 
 If you spot a mistake in one of my posts, or just want to talk about any of this, my LinkedIn and email are on this page.
+
+  </div>
+</details>
