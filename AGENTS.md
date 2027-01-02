@@ -52,6 +52,8 @@ build:
 | `math` | when needed | If the post contains equations, set to `true`. This setting loads MathJax. |
 | `hasMermaid` | when needed | If the post contains a Mermaid diagram, set to `true`. |
 | `OverviewFig` | recommended | File name of an image in `assets/images/<post-slug>/`. Used for the card thumbnail and social share image. |
+| `crosspost_url` | optional | External URL when the post is a cross-post stub (`build.render: link` and `sitemap.disable: true`). Post cards, search results, RSS, and adjacent-post links open this URL in a new tab with a cross-post badge. |
+| `crosspost_source` | optional | Display label for the cross-post origin (for example `johannbouwer.github.io`). Defaults to the host of `crosspost_url`. |
 | `tags` | yes | Three to six tags. When possible, reuse existing tags (see `/tags/` on the site). Capitalize only the first word, for example `"Signal processing"`. |
 | `categories` | yes | Exactly one category. Existing categories: `Machine learning`, `Signal processing`, `Python`, `Tooling`. |
 | `ai_usage` | recommended | Self-reported AI involvement split into `prose` (required if block is present), optional `code` and `assets`, and an optional free-text `note`. Allowed levels: `none`, `assisted`, `co-authored`, `generated` (or omit / `n/a` for `code` and `assets`). Definitions live in `data/ai_usage.yaml`. |

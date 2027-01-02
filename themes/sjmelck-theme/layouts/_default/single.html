@@ -23,15 +23,29 @@
 
       <nav class="post-navigation" aria-label="Adjacent posts">
         {{ with .PrevInSection }}
-          <a class="post-navigation__item" href="{{ .RelPermalink }}">
-            <span><i class="bi bi-arrow-left" aria-hidden="true"></i> Previous</span>
-            <strong>{{ .Title }}</strong>
+          {{- $crosspostURL := .Params.crosspost_url | default "" -}}
+          {{- $isCrosspost := ne $crosspostURL "" -}}
+          {{- $href := cond $isCrosspost $crosspostURL .RelPermalink -}}
+          {{- $crosspostSource := .Params.crosspost_source | default "" -}}
+          {{- if and $isCrosspost (not $crosspostSource) -}}
+            {{- $crosspostSource = (urls.Parse $crosspostURL).Host -}}
+          {{- end -}}
+          <a class="post-navigation__item" href="{{ $href }}"{{ if $isCrosspost }} target="_blank" rel="noopener noreferrer"{{ end }}>
+            <span><i class="bi bi-arrow-left" aria-hidden="true"></i> Previous{{ if $isCrosspost }} · Cross-post{{ end }}</span>
+            <strong>{{ .Title }}{{ if $isCrosspost }}<i class="bi bi-arrow-up-right post-card__external-icon" aria-hidden="true"></i><span class="visually-hidden"> (opens on {{ $crosspostSource | default "external site" }})</span>{{ end }}</strong>
           </a>
         {{ end }}
         {{ with .NextInSection }}
-          <a class="post-navigation__item post-navigation__item--next" href="{{ .RelPermalink }}">
-            <span>Next <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
-            <strong>{{ .Title }}</strong>
+          {{- $crosspostURL := .Params.crosspost_url | default "" -}}
+          {{- $isCrosspost := ne $crosspostURL "" -}}
+          {{- $href := cond $isCrosspost $crosspostURL .RelPermalink -}}
+          {{- $crosspostSource := .Params.crosspost_source | default "" -}}
+          {{- if and $isCrosspost (not $crosspostSource) -}}
+            {{- $crosspostSource = (urls.Parse $crosspostURL).Host -}}
+          {{- end -}}
+          <a class="post-navigation__item post-navigation__item--next" href="{{ $href }}"{{ if $isCrosspost }} target="_blank" rel="noopener noreferrer"{{ end }}>
+            <span>{{ if $isCrosspost }}Cross-post · {{ end }}Next <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+            <strong>{{ .Title }}{{ if $isCrosspost }}<i class="bi bi-arrow-up-right post-card__external-icon" aria-hidden="true"></i><span class="visually-hidden"> (opens on {{ $crosspostSource | default "external site" }})</span>{{ end }}</strong>
           </a>
         {{ end }}
       </nav>

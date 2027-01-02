@@ -1,15 +1,23 @@
 {{- $items := slice -}}
 {{- range where site.RegularPages "Section" "blog" -}}
+  {{- $crosspostURL := .Params.crosspost_url | default "" -}}
+  {{- $isCrosspost := ne $crosspostURL "" -}}
+  {{- $crosspostSource := .Params.crosspost_source | default "" -}}
+  {{- if and $isCrosspost (not $crosspostSource) -}}
+    {{- $crosspostSource = (urls.Parse $crosspostURL).Host -}}
+  {{- end -}}
   {{- $ai := partial "ai-usage-data.html" . -}}
   {{- $entry := dict
     "title" .Title
-    "permalink" .RelPermalink
+    "permalink" (cond $isCrosspost $crosspostURL .RelPermalink)
     "description" (.Description | default .Summary | plainify)
     "tags" (.Params.tags | default (slice))
     "author" (.Params.author | default "")
     "date" (.PublishDate.Format "2006-01-02")
-    "readingTime" .ReadingTime
+    "readingTime" (cond (and $isCrosspost (eq .WordCount 0)) 0 .ReadingTime)
     "content" (.Plain | strings.Truncate 900)
+    "crosspost" $isCrosspost
+    "crosspostSource" $crosspostSource
   -}}
   {{- if $ai.present -}}
     {{- $pips := slice -}}
