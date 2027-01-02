@@ -25,10 +25,23 @@ document.addEventListener("DOMContentLoaded", async () => {
     status.textContent = `${items.length} ${items.length === 1 ? "article" : "articles"} found for “${query}”.`;
     results.innerHTML = items.map((item) => {
       const tags = (item.tags || []).map((tag) => `<span class="tag-chip">${escapeHTML(tag)}</span>`).join("");
-      return `<article class="post-card"><div class="post-card__body">
-        <h2 class="post-card__title"><a href="${escapeHTML(item.permalink)}">${escapeHTML(item.title)}</a></h2>
+      const isCrosspost = Boolean(item.crosspost);
+      const source = item.crosspostSource ? ` · ${escapeHTML(item.crosspostSource)}` : "";
+      const badge = isCrosspost
+        ? `<div class="crosspost-badge"><i class="bi bi-globe2" aria-hidden="true"></i><span>Cross-post${source}</span></div>`
+        : "";
+      const linkAttrs = isCrosspost ? ' target="_blank" rel="noopener noreferrer"' : "";
+      const externalIcon = isCrosspost
+        ? `<i class="bi bi-arrow-up-right post-card__external-icon" aria-hidden="true"></i><span class="visually-hidden"> (opens on ${escapeHTML(item.crosspostSource || "external site")})</span>`
+        : "";
+      const readingTime = item.readingTime
+        ? `<span aria-hidden="true"> · </span><span>${item.readingTime} min read</span>`
+        : "";
+      return `<article class="post-card${isCrosspost ? " post-card--crosspost" : ""}"><div class="post-card__body">
+        ${badge}
+        <h2 class="post-card__title"><a href="${escapeHTML(item.permalink)}"${linkAttrs}>${escapeHTML(item.title)}${externalIcon}</a></h2>
         <p class="post-card__description">${escapeHTML(item.description)}</p>
-        <div class="post-meta"><span>${escapeHTML(item.author)}</span><span aria-hidden="true"> · </span><time datetime="${escapeHTML(item.date)}">${escapeHTML(item.date)}</time><span aria-hidden="true"> · </span><span>${item.readingTime} min read</span></div>
+        <div class="post-meta"><span>${escapeHTML(item.author)}</span><span aria-hidden="true"> · </span><time datetime="${escapeHTML(item.date)}">${escapeHTML(item.date)}</time>${readingTime}</div>
         ${tags ? `<div class="tag-list" aria-label="Tags">${tags}</div>` : ""}
       </div></article>`;
     }).join("");

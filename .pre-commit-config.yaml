@@ -9,6 +9,7 @@ repos:
     -   id: check-merge-conflict
     -   id: check-toml
     -   id: check-xml
+        exclude: layouts/.*\.xml$            # Hugo RSS layout is a Go template, not source XML
     -   id: check-yaml
     -   id: trailing-whitespace             #This hook trims all whitespace from the end of each line
         args:   [ '--markdown-linebreak-ext=md' ]
