@@ -16,6 +16,11 @@ build:
     <span>View my blog</span>
     <i class="bi bi-arrow-up-right profile-cta__arrow" aria-hidden="true"></i>
   </a>
+  <a class="profile-cta" href="https://scholar.google.com/citations?user=3HO898oAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+    <span>Google Scholar</span>
+    <i class="bi bi-arrow-up-right profile-cta__arrow" aria-hidden="true"></i>
+  </a>
 </p>
 
 ### What do I write about?
@@ -23,6 +28,8 @@ build:
 - **Optimisation and surrogate models**: [An introduction to Radial basis functions](/sjmelck_pages/blog/rbf-models/).
 
 ### Research
+
+Full publication details are also on [Google Scholar](https://scholar.google.com/citations?user=3HO898oAAAAJ&hl=en).
 
 - PhD thesis (2023): [The shape optimisation of compliant structures to produce a desired snap-through load displacement path](https://repository.up.ac.za/items/db54b751-f3d3-4387-914a-27c46a2bcc81)
 - Bouwer, Wilke and Kok (2024): [A novel and fully automated coordinate system transformation scheme for near optimal surrogate construction](https://doi.org/10.1016/j.cma.2023.116648)
