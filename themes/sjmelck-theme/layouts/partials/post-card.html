@@ -9,6 +9,13 @@
   {{- $compact = .compact | default false -}}
 {{- end -}}
 <article class="post-card{{ if $compact }} post-card--compact{{ end }}">
+  {{- if not $compact }}
+  <div class="post-card__aside">
+    <time class="post-card__date" datetime="{{ $page.PublishDate.Format "2006-01-02" }}">{{ $page.PublishDate.Format "2 Jan 2006" }}</time>
+    {{ with $page.Params.author }}<span class="post-card__author">{{ . }}</span>{{ end }}
+  </div>
+  {{- end }}
+
   {{- if not $compact }}{{ with $page.Params.OverviewFig }}
     {{- $imagePath := path.Join "images" $page.File.TranslationBaseName . -}}
     {{- with resources.GetMatch $imagePath }}
@@ -16,7 +23,7 @@
       {{- if ne .MediaType.SubType "gif" -}}
         {{- $thumbnail = .Fill "720x405 Center q82" -}}
       {{- end }}
-      <a href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">
+      <a class="post-card__media" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">
         <img class="post-card__image" src="{{ $thumbnail.RelPermalink }}" width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}" alt="" loading="lazy">
       </a>
     {{- end }}

@@ -1,22 +1,41 @@
 {{ define "main" }}
   <main class="site-main">
     <div class="site-container">
-      <header class="listing-header">
-        <h1>{{ .Title }}</h1>
-        {{ with .Description }}
-          <p class="lead text-body-secondary">{{ . }}</p>
-        {{ else }}
-          {{ if eq .Section "blog" }}
-            <p class="lead text-body-secondary">Technical notes about scientific computing, signal processing, machine learning, Python, and optimisation.</p>
+      <header class="listing-header{{ if eq .Section "blog" }} listing-header--with-controls{{ end }}">
+        <div class="listing-header__copy">
+          <h1>{{ .Title }}</h1>
+          {{ with .Description }}
+            <p class="lead text-body-secondary">{{ . }}</p>
+          {{ else }}
+            {{ if eq .Section "blog" }}
+              <p class="lead text-body-secondary">Technical notes about scientific computing, signal processing, machine learning, Python, and optimisation.</p>
+            {{ end }}
           {{ end }}
+        </div>
+
+        {{ if eq .Section "blog" }}
+          <div class="view-toggle" role="group" aria-label="Post layout">
+            <button type="button" class="view-toggle__btn is-active" data-view-option="grid" aria-pressed="true">
+              <i class="bi bi-grid" aria-hidden="true"></i>
+              <span>Grid</span>
+            </button>
+            <button type="button" class="view-toggle__btn" data-view-option="list" aria-pressed="false">
+              <i class="bi bi-list-ul" aria-hidden="true"></i>
+              <span>List</span>
+            </button>
+          </div>
         {{ end }}
       </header>
 
-      <div class="post-grid">
+      <div class="post-grid" id="posts-list"{{ if eq .Section "blog" }} data-posts-view="grid"{{ end }}>
         {{ range where .RegularPages.ByPublishDate.Reverse "Section" "blog" }}
           {{ partial "post-card.html" . }}
         {{ end }}
       </div>
     </div>
   </main>
+
+  {{ if eq .Section "blog" }}
+    <script src="{{ "js/posts_view_toggle.js" | relURL }}"></script>
+  {{ end }}
 {{ end }}
