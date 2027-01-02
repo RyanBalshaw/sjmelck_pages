@@ -9,6 +9,11 @@ tags: ["Bayesian statistics", "Experimental design", "Marketing mix modelling", 
 categories: ["Machine learning"]
 crosspost_url: "https://johannbouwer.github.io/posts/which-marketing-test-should-you-run/"
 crosspost_source: "johannbouwer.github.io"
+ai_usage:
+  prose: co-authored
+  code: co-authored
+  assets: co-authored
+  note: "Inferred from git history: post, plotting scripts, and underlying mmm-botorch repo commits all carry Co-Authored-By: Claude Opus 5.6."
 sitemap:
   disable: true
 build:

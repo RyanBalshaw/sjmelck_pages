@@ -9,6 +9,11 @@ tags: ["Bayesian statistics", "Forecasting", "Inventory optimization", "Python"]
 categories: ["Machine learning"]
 crosspost_url: "https://johannbouwer.github.io/posts/stocking-with-uncertainty/"
 crosspost_source: "johannbouwer.github.io"
+ai_usage:
+  prose: co-authored
+  code: co-authored
+  assets: co-authored
+  note: "Inferred from git history: post notebook and plotting commits carry Co-Authored-By: Claude Opus 5.6 (underlying OptiStock repo has no AI co-author trailers)."
 sitemap:
   disable: true
 build:
