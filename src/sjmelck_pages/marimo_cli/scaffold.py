@@ -43,6 +43,11 @@ def _(mo):
     OverviewFig: "overview.png"
     tags: ["Tag one", "Tag two", "Tag three"]
     categories: ["Machine learning"]
+    ai_usage:
+      prose: none # none | assisted | co-authored | generated
+      code: none # optional: none | assisted | co-authored | generated
+      assets: none # optional: none | assisted | co-authored | generated
+      # note: "Optional one-line note on how AI was used."
     build:
       list: always
       publishResources: true

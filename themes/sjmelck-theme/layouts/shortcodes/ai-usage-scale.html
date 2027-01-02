@@ -1,0 +1,48 @@
+{{- $config := hugo.Data.ai_usage -}}
+{{- with $config }}
+<section class="ai-scale" aria-label="AI usage categories and scale">
+  <h2>Categories</h2>
+  <div class="ai-scale__grid">
+    {{- range .categories }}
+      <div class="ai-scale__card">
+        <h3>{{ .label }}</h3>
+        <p>{{ .description }}</p>
+        <span class="ai-scale__meta">Front matter key: <code>{{ .key }}</code>{{ if not .required }} (optional){{ end }}</span>
+      </div>
+    {{- end }}
+    <div class="ai-scale__card">
+      <h3>Author note</h3>
+      <p>Optional one-line context for anything outside the three categories — brainstorming, checking equations, or extra detail.</p>
+      <span class="ai-scale__meta">Front matter key: <code>note</code> (optional)</span>
+    </div>
+  </div>
+
+  <h2>Scale</h2>
+  <div class="table-wrapper">
+    <table class="table ai-scale__table">
+      <thead>
+        <tr>
+          <th scope="col">Badge</th>
+          <th scope="col">Front matter value</th>
+          <th scope="col">What it means</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{- range $key := .level_order }}
+          {{- $level := index $config.levels $key }}
+          <tr>
+            <td>
+              <span class="ai-pill ai-pill--{{ $level.tone }}">
+                <i class="bi {{ $level.icon }}" aria-hidden="true"></i>
+                <span>{{ $level.label }}</span>
+              </span>
+            </td>
+            <td><code>{{ $key }}</code></td>
+            <td>{{ $level.description }}</td>
+          </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+</section>
+{{- end -}}

@@ -1,0 +1,60 @@
+categories:
+  - key: prose
+    label: "Written text"
+    short: "Prose"
+    description: "The article's prose, explanations, and structure."
+    required: true
+  - key: code
+    label: "Article code"
+    short: "Code"
+    description: "Code examples and computations shown in the post or notebook."
+    required: false
+  - key: assets
+    label: "Figures & assets"
+    short: "Assets"
+    description: "Plotting scripts, animations, diagrams, and visual assets."
+    required: false
+
+level_order:
+  - none
+  - assisted
+  - co-authored
+  - generated
+
+levels:
+  none:
+    rank: 0
+    label: "Human-written"
+    short: "Human"
+    card_label: "Human-written"
+    filter_label: "Human-written prose"
+    icon: "bi-pen"
+    tone: "human"
+    description: "Written entirely by the author, without AI tools."
+  assisted:
+    rank: 1
+    label: "AI-assisted"
+    short: "Assisted"
+    card_label: "AI-assisted prose"
+    filter_label: "AI-assisted prose"
+    icon: "bi-pencil-square"
+    tone: "assisted"
+    description: "Drafted by the author; AI used for proofreading, small edits, or debugging."
+  co-authored:
+    rank: 2
+    label: "Co-authored"
+    short: "Co-authored"
+    card_label: "Co-authored prose"
+    filter_label: "Co-authored prose"
+    icon: "bi-people"
+    tone: "co-authored"
+    description: "Substantial collaboration; AI drafted parts that the author directed, verified, and reworked."
+  generated:
+    rank: 3
+    label: "AI-generated"
+    short: "AI-generated"
+    card_label: "AI-generated prose"
+    filter_label: "AI-generated prose"
+    icon: "bi-cpu"
+    tone: "generated"
+    description: "Mostly produced by AI from prompts and reviewed by the author."

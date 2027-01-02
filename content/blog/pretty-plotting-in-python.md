@@ -7,6 +7,9 @@ author: Ryan Balshaw
 toc: true
 tags: ["Data visualisation", "Matplotlib", "Python"]
 categories: ["Python"]
+ai_usage:
+  prose: none
+  code: none
 ---
 Good day 👋
 

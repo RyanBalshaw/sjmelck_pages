@@ -8,7 +8,8 @@
   {{- $page = .page -}}
   {{- $compact = .compact | default false -}}
 {{- end -}}
-<article class="post-card{{ if $compact }} post-card--compact{{ end }}">
+{{- $ai := partial "ai-usage-data.html" $page -}}
+<article class="post-card{{ if $compact }} post-card--compact{{ end }}" data-ai-prose="{{ if $ai.present }}{{ $ai.prose.key }}{{ else }}untagged{{ end }}">
   {{- if not $compact }}
   <div class="post-card__aside">
     <time class="post-card__date" datetime="{{ $page.PublishDate.Format "2006-01-02" }}">{{ $page.PublishDate.Format "2 Jan 2006" }}</time>
@@ -44,6 +45,8 @@
       <span aria-hidden="true"> · </span>
       <span>{{ $page.ReadingTime }} min read</span>
     </div>
+
+    {{ partial "ai-usage-badge.html" (dict "page" $page "compact" $compact) }}
 
     {{ with $page.GetTerms "tags" }}
       <div class="tag-list" aria-label="Tags">

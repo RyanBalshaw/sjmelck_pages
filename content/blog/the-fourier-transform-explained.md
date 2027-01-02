@@ -9,6 +9,9 @@ math: true
 OverviewFig: "animation_real_imag_components.gif"
 tags: ["Fourier transform", "Signal processing"]
 categories: ["Signal processing"]
+ai_usage:
+  prose: none
+  assets: none
 build:
   list: always
   publishResources: true

@@ -27,8 +27,49 @@
         {{ end }}
       </header>
 
-      <div class="post-grid" id="posts-list"{{ if eq .Section "blog" }} data-posts-view="grid"{{ end }}>
-        {{ range where .RegularPages.ByPublishDate.Reverse "Section" "blog" }}
+      {{- $posts := where .RegularPages.ByPublishDate.Reverse "Section" "blog" -}}
+      {{- $config := hugo.Data.ai_usage -}}
+      {{- $counts := dict -}}
+      {{- $taggedCount := 0 -}}
+      {{- if and (eq .Section "blog") $config -}}
+        {{- range $posts -}}
+          {{- $ai := partial "ai-usage-data.html" . -}}
+          {{- if $ai.present -}}
+            {{- $taggedCount = add $taggedCount 1 -}}
+            {{- $k := $ai.prose.key -}}
+            {{- $prev := index $counts $k | default 0 -}}
+            {{- $counts = merge $counts (dict $k (add $prev 1)) -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- if gt $taggedCount 0 }}
+        <div class="ai-filter-bar" role="region" aria-label="Filter posts by authorship">
+          <div class="ai-filter-bar__controls">
+            <button type="button" class="ai-filter-btn is-active" data-ai-filter="all" aria-pressed="true">
+              All posts <span class="ai-filter-btn__count">{{ len $posts }}</span>
+            </button>
+            {{- range $key := $config.level_order -}}
+              {{- $count := index $counts $key | default 0 -}}
+              {{- if gt $count 0 -}}
+                {{- $level := index $config.levels $key -}}
+                <button type="button" class="ai-filter-btn ai-filter-btn--{{ $level.tone }}" data-ai-filter="{{ $key }}" aria-pressed="false">
+                  <i class="bi {{ $level.icon }}" aria-hidden="true"></i>
+                  <span>{{ $level.filter_label }}</span>
+                  <span class="ai-filter-btn__count">{{ $count }}</span>
+                </button>
+              {{- end -}}
+            {{- end -}}
+          </div>
+          <div class="ai-filter-bar__meta">
+            <span class="ai-filter-bar__status" aria-live="polite">Showing {{ len $posts }} of {{ len $posts }} posts</span>
+            <a class="ai-filter-bar__help" href="{{ "about/ai-disclosure/" | relURL }}">About AI labels</a>
+          </div>
+        </div>
+      {{- end }}
+
+      <div class="post-grid" id="posts-list"{{ if eq .Section "blog" }} data-posts-view="grid"{{ end }} data-ai-grid>
+        {{ range $posts }}
           {{ partial "post-card.html" . }}
         {{ end }}
       </div>
@@ -38,4 +79,7 @@
   {{ if eq .Section "blog" }}
     <script src="{{ "js/posts_view_toggle.js" | relURL }}"></script>
   {{ end }}
+  {{- if gt $taggedCount 0 }}
+    <script src="{{ "js/ai_filter.js" | relURL }}" defer></script>
+  {{- end }}
 {{ end }}

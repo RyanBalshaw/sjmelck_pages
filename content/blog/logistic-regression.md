@@ -10,6 +10,9 @@ categories: ["Machine learning"]
 math: true
 hasMermaid: false
 OverviewFig: "summary_figure.png"
+ai_usage:
+  prose: none
+  assets: none
 build:
   list: always
   publishResources: true

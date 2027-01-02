@@ -9,6 +9,10 @@ math: true
 tags: ["Gradients", "Machine learning", "Python", "Radial basis functions", "Surrogate models"]
 categories: ["Machine learning"]
 OverviewFig: "test.png"
+ai_usage:
+  prose: none
+  code: none
+  assets: none
 build:
   list: always
   publishResources: true
