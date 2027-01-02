@@ -23,11 +23,16 @@ I trained as a mechanical engineer at the University of Pretoria before moving i
     <span>Get my CV</span>
     <i class="bi bi-arrow-up-right profile-cta__arrow" aria-hidden="true"></i>
   </a>
+  <a class="profile-cta" href="https://scholar.google.com/citations?user=khOBHoIAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+    <span>Google Scholar</span>
+    <i class="bi bi-arrow-up-right profile-cta__arrow" aria-hidden="true"></i>
+  </a>
 </p>
 
 ### Arc I: Research
 
-My PhD in Mechanical Engineering at the University of Pretoria (supervised by Prof. Stephan Heyns, Prof. D. Nico Wilke and Dr. Stephan Schmidt) focused on unsupervised learning, temporally-preserving latent-variable models and spectral regularisation for vibration-based gearbox fault diagnosis. Full publication details are also on [Google Scholar](https://scholar.google.com/citations?user=khOBHoIAAAAJ) and [ORCID](https://orcid.org/0000-0001-5684-194X).
+My PhD in Mechanical Engineering at the University of Pretoria (supervised by Prof. Stephan Heyns, Prof. D. Nico Wilke and Dr. Stephan Schmidt) focused on unsupervised learning, temporally-preserving latent-variable models and spectral regularisation for vibration-based gearbox fault diagnosis. Full publication details are also on [Google Scholar](https://scholar.google.com/citations?user=khOBHoIAAAAJ&hl=en) and [ORCID](https://orcid.org/0000-0001-5684-194X).
 
 - PhD thesis (2023): [Latent approaches for unsupervised learning-based methodologies in gearbox fault diagnosis applications](https://hdl.handle.net/2263/95485)
 - Balshaw, Heyns, Wilke and Schmidt (2025): [Spectrally regularised LVMs: A spectral regularisation framework for latent variable models designed for single-channel applications](https://doi.org/10.1016/j.softx.2025.102187) (*SoftwareX*)
