@@ -29,6 +29,9 @@ GENERATED_BY = (
 )
 PLACEHOLDERS = ("dummy-name", "dummy-description", "tag1", "tag2", "tag3", "category1")
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"}
+AI_USAGE_KEYS = {"prose", "code", "assets", "note"}
+AI_USAGE_LEVELS = ("none", "assisted", "co-authored", "generated")
+AI_USAGE_OPTIONAL_CATEGORIES = ("code", "assets")
 
 ERROR, WARNING, INFO = "error", "warning", "info"
 
@@ -165,6 +168,125 @@ def _unquote(value: str) -> str:
     return value.strip().strip('"').strip("'")
 
 
+def _strip_yaml_comment(value: str) -> str:
+    """Remove an unquoted inline YAML comment from a scalar value."""
+    in_single = False
+    in_double = False
+    for index, char in enumerate(value):
+        if char == "'" and not in_double:
+            in_single = not in_single
+        elif char == '"' and not in_single:
+            in_double = not in_double
+        elif (
+            char == "#"
+            and not in_single
+            and not in_double
+            and (index == 0 or value[index - 1].isspace())
+        ):
+            return value[:index].strip()
+    return value.strip()
+
+
+def _parse_ai_usage(front: str) -> tuple[bool, dict[str, str], str | None]:
+    """Extract the ``ai_usage`` mapping from YAML front matter.
+
+    Returns ``(present, fields, error)``. ``error`` is set when ``ai_usage``
+    is not a YAML mapping (for instance, a bare scalar).
+    """
+    lines = front.splitlines()
+    for index, line in enumerate(lines):
+        match = re.match(r"^ai_usage:\s*(.*)$", line)
+        if not match:
+            continue
+
+        rest = _strip_yaml_comment(match.group(1))
+        if rest:
+            return (
+                True,
+                {},
+                "ai_usage must be a YAML map with keys prose, code, assets, note.",
+            )
+
+        fields: dict[str, str] = {}
+        cursor = index + 1
+        while cursor < len(lines):
+            raw = lines[cursor]
+            stripped = raw.strip()
+            if not stripped or stripped.startswith("#"):
+                cursor += 1
+                continue
+            if not raw[0].isspace():
+                break
+            entry = re.match(r"^\s+([A-Za-z0-9_-]+):\s*(.*)$", raw)
+            if not entry:
+                return True, fields, f"Malformed line in ai_usage block: {stripped!r}."
+            key = entry.group(1).lower()
+            value = _unquote(_strip_yaml_comment(entry.group(2)))
+            fields[key] = value
+            cursor += 1
+        return True, fields, None
+
+    return False, {}, None
+
+
+def _check_ai_usage(front: str) -> list[Note]:
+    present, fields, parse_error = _parse_ai_usage(front)
+    if not present:
+        return [
+            Note(
+                WARNING,
+                "ai_usage is not set in the front matter; add a prose/code/assets disclosure.",
+            )
+        ]
+
+    if parse_error:
+        return [Note(ERROR, parse_error)]
+
+    notes: list[Note] = []
+    valid_text = ", ".join(AI_USAGE_LEVELS)
+
+    for key in fields:
+        if key not in AI_USAGE_KEYS:
+            allowed = ", ".join(sorted(AI_USAGE_KEYS))
+            notes.append(
+                Note(
+                    ERROR, f"Unknown key {key!r} inside ai_usage (allowed: {allowed})."
+                )
+            )
+
+    prose = fields.get("prose", "").lower()
+    if not prose:
+        notes.append(
+            Note(ERROR, f"ai_usage.prose is required (valid values: {valid_text}).")
+        )
+    elif prose not in AI_USAGE_LEVELS:
+        notes.append(
+            Note(
+                ERROR,
+                f"Invalid ai_usage.prose value {fields['prose']!r} "
+                f"(valid values: {valid_text}).",
+            )
+        )
+
+    for category in AI_USAGE_OPTIONAL_CATEGORIES:
+        if category not in fields:
+            continue
+        raw_value = fields[category]
+        normalised = raw_value.lower()
+        if not normalised or normalised in {"~", "null", "n/a"}:
+            continue
+        if normalised not in AI_USAGE_LEVELS:
+            notes.append(
+                Note(
+                    ERROR,
+                    f"Invalid ai_usage.{category} value {raw_value!r} "
+                    f"(valid values: {valid_text}, or omit / n/a).",
+                )
+            )
+
+    return notes
+
+
 def check_post(
     front: str,
     body: str,
@@ -288,6 +410,8 @@ def check_post(
 
     if "draft: true" in front:
         notes.append(Note(INFO, "draft: true - set it to false before merging."))
+
+    notes.extend(_check_ai_usage(front))
 
     return notes
 

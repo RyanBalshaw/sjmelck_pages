@@ -17,6 +17,7 @@ import pytest
 
 from sjmelck_pages.marimo_cli.convert import (
     ERROR,
+    WARNING,
     check_post,
     convert,
     split_front_matter,
@@ -182,7 +183,15 @@ def test_scaffolded_notebook_is_valid_python_and_complete() -> None:
     )
     ast.parse(source)
     assert 'title: "Demo post"' in source
-    for field in ("draft:", "toc:", "math:", "hasMermaid:", "OverviewFig:", "build:"):
+    for field in (
+        "draft:",
+        "toc:",
+        "math:",
+        "hasMermaid:",
+        "OverviewFig:",
+        "ai_usage:",
+        "build:",
+    ):
         assert field in source
     assert source.count("# sjmelck: hide") == 2  # plumbing stays out of the post
     assert "fig.savefig(" in source  # export drops outputs
@@ -197,3 +206,54 @@ def test_create_post_writes_the_notebook_beside_its_figures(tmp_path: Path) -> N
     assert slug == slugify("Demo post") == "demo-post"
     assert notebook == tmp_path / "assets" / "images" / "demo-post" / "demo-post.py"
     assert notebook.is_file()
+
+
+# --------------------------------------------------------------------------
+# AI usage disclosure validation
+# --------------------------------------------------------------------------
+
+
+def test_missing_ai_usage_emits_a_warning(tmp_path: Path) -> None:
+    notes = check_post(FRONT, "", slug="demo", folder=tmp_path, referenced=[], now=NOW)
+    assert any(n.level == WARNING and "ai_usage" in n.message for n in notes)
+
+
+def test_valid_ai_usage_produces_no_ai_notes(tmp_path: Path) -> None:
+    front = (
+        FRONT[:-3]
+        + "ai_usage:\n"
+        + "  prose: none # human written\n"
+        + "  code: assisted\n"
+        + "  assets: co-authored\n"
+        + '  note: "Used Claude for plotting boilerplate."\n'
+        + "---"
+    )
+    notes = check_post(front, "", slug="demo", folder=tmp_path, referenced=[], now=NOW)
+    assert not [n for n in notes if "ai_usage" in n.message]
+
+
+def test_ai_usage_allows_na_for_optional_categories(tmp_path: Path) -> None:
+    front = (
+        FRONT[:-3] + "ai_usage:\n  prose: none\n  code: n/a\n  assets: generated\n---"
+    )
+    notes = check_post(front, "", slug="demo", folder=tmp_path, referenced=[], now=NOW)
+    assert not [n for n in notes if "ai_usage" in n.message]
+
+
+def test_ai_usage_rejects_missing_prose(tmp_path: Path) -> None:
+    front = FRONT[:-3] + "ai_usage:\n  code: assisted\n---"
+    notes = check_post(front, "", slug="demo", folder=tmp_path, referenced=[], now=NOW)
+    assert any(n.level == ERROR and "ai_usage.prose" in n.message for n in notes)
+
+
+def test_ai_usage_rejects_invalid_level(tmp_path: Path) -> None:
+    front = FRONT[:-3] + "ai_usage:\n  prose: low\n  assets: bogus\n---"
+    notes = check_post(front, "", slug="demo", folder=tmp_path, referenced=[], now=NOW)
+    assert any(n.level == ERROR and "ai_usage.prose" in n.message for n in notes)
+    assert any(n.level == ERROR and "ai_usage.assets" in n.message for n in notes)
+
+
+def test_ai_usage_rejects_unknown_key(tmp_path: Path) -> None:
+    front = FRONT[:-3] + "ai_usage:\n  prose: none\n  other: assisted\n---"
+    notes = check_post(front, "", slug="demo", folder=tmp_path, referenced=[], now=NOW)
+    assert any(n.level == ERROR and "other" in n.message for n in notes)
