@@ -9,6 +9,11 @@ tags: ["Bayesian statistics", "Machine learning", "PyMC", "Python", "Survival an
 categories: ["Machine learning"]
 crosspost_url: "https://johannbouwer.github.io/posts/bayesian-survival-analysis-in-pymc/"
 crosspost_source: "johannbouwer.github.io"
+ai_usage:
+  prose: co-authored
+  code: co-authored
+  assets: co-authored
+  note: "Inferred from git history: post notebook and plotting commits carry Co-Authored-By: Claude Opus 5.6 (underlying bayes-survival repo has occasional Claude Opus 5 co-authored commits)."
 sitemap:
   disable: true
 build:
