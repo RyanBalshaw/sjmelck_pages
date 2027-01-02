@@ -9,6 +9,9 @@ math: true
 OverviewFig: "averaging_process.png"
 tags: ["Computed order tracking", "Signal processing", "Time synchronous averaging"]
 categories: ["Signal processing"]
+ai_usage:
+  prose: none
+  assets: none
 build:
   list: always
   publishResources: true

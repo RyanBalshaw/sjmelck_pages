@@ -37,14 +37,22 @@ document.addEventListener("DOMContentLoaded", async () => {
       const readingTime = item.readingTime
         ? `<span aria-hidden="true"> · </span><span>${item.readingTime} min read</span>`
         : "";
+      const ai = item.aiUsage;
+      const aiBadge = ai
+        ? `<div class="ai-badge-row"><button type="button" class="ai-badge ai-badge--${escapeHTML(ai.proseTone)}" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-placement="top" data-bs-custom-class="ai-popover" data-bs-title="AI usage disclosure" data-bs-content="${escapeHTML(ai.popoverText)}" aria-label="AI usage disclosure: ${escapeHTML(ai.summaryText)}"><i class="bi ${escapeHTML(ai.proseIcon)}" aria-hidden="true"></i><span class="ai-badge__label">${escapeHTML(ai.proseLabel)}</span><span class="ai-pips" aria-hidden="true">${(ai.pips || []).map((tone) => `<span class="ai-pip ai-pip--${escapeHTML(tone)}"></span>`).join("")}</span></button></div>`
+        : "";
       return `<article class="post-card${isCrosspost ? " post-card--crosspost" : ""}"><div class="post-card__body">
         ${badge}
         <h2 class="post-card__title"><a href="${escapeHTML(item.permalink)}"${linkAttrs}>${escapeHTML(item.title)}${externalIcon}</a></h2>
         <p class="post-card__description">${escapeHTML(item.description)}</p>
         <div class="post-meta"><span>${escapeHTML(item.author)}</span><span aria-hidden="true"> · </span><time datetime="${escapeHTML(item.date)}">${escapeHTML(item.date)}</time>${readingTime}</div>
+        ${aiBadge}
         ${tags ? `<div class="tag-list" aria-label="Tags">${tags}</div>` : ""}
       </div></article>`;
     }).join("");
+    if (window.bootstrap && window.bootstrap.Popover) {
+      results.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => new window.bootstrap.Popover(el));
+    }
   };
 
   try {

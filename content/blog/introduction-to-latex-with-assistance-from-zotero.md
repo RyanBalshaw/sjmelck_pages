@@ -7,6 +7,10 @@ draft: false
 toc: true
 tags: ["LaTeX", "Report Writing", "Research Rabbit", "Researching More Efficiently", "Zotero"]
 categories: ["Tooling"]
+ai_usage:
+  prose: none
+  code: none
+  assets: none
 build:
   list: always
   publishResources: true

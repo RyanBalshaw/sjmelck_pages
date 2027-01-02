@@ -99,6 +99,9 @@ menu:
     - identifier: about-sjmelck
       name: The Sjmelck vision
       url: 'about/the-origins-of-sjmelck'
+    - identifier: about-ai-disclosure
+      name: AI disclosure
+      url: 'about/ai-disclosure'
   ryan_social:
     - identifier: 'description'
       name: "AI Scientist working on predictive maintenance and MLOps"

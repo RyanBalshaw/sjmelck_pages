@@ -29,6 +29,11 @@ hasMermaid: false
 OverviewFig: "test.png"
 tags: ["Gradients", "Machine learning", "Python", "Radial basis functions", "Surrogate models"]
 categories: ["Machine learning"]
+ai_usage:
+  prose: none
+  code: none
+  assets: none
+  # note: "Optional one-line note on how AI was used."
 build:
   list: always
   publishResources: true
@@ -51,6 +56,7 @@ build:
 | `crosspost_source` | optional | Display label for the cross-post origin (for example `johannbouwer.github.io`). Defaults to the host of `crosspost_url`. |
 | `tags` | yes | Three to six tags. When possible, reuse existing tags (see `/tags/` on the site). Capitalize only the first word, for example `"Signal processing"`. |
 | `categories` | yes | Exactly one category. Existing categories: `Machine learning`, `Signal processing`, `Python`, `Tooling`. |
+| `ai_usage` | recommended | Self-reported AI involvement split into `prose` (required if block is present), optional `code` and `assets`, and an optional free-text `note`. Allowed levels: `none`, `assisted`, `co-authored`, `generated` (or omit / `n/a` for `code` and `assets`). Definitions live in `data/ai_usage.yaml`. |
 | `build` | yes | Copy the block as shown. |
 
 ## 3. Write the body
@@ -199,7 +205,7 @@ Front matter lives in the notebook's first cell as a literal `---` block inside 
 ## Checklist
 
 - [ ] The file is in `content/blog/` with a lowercase, hyphenated name.
-- [ ] Front matter contains `title`, `publishdate`, `author`, `description`, `tags`, one category in `categories`, and the `build` block.
+- [ ] Front matter contains `title`, `publishdate`, `author`, `description`, `tags`, one category in `categories`, `ai_usage`, and the `build` block.
 - [ ] If the post has equations, `math: true` is set.
 - [ ] If the post has diagrams, `hasMermaid: true` is set.
 - [ ] `OverviewFig` points to an image in `assets/images/<post-slug>/`.

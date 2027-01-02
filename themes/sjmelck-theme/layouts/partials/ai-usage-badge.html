@@ -1,0 +1,39 @@
+{{- /*
+  Compact at-a-glance AI disclosure badge for post cards.
+  Accepts either a page, or a dict of (page, compact).
+*/ -}}
+{{- $page := . -}}
+{{- $compact := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $compact = .compact | default false -}}
+{{- end -}}
+{{- $ai := partial "ai-usage-data.html" $page -}}
+{{- if $ai.present }}
+<div class="ai-badge-row">
+  <button
+    type="button"
+    class="ai-badge ai-badge--{{ $ai.prose.tone }}{{ if $compact }} ai-badge--compact{{ end }}"
+    data-bs-toggle="popover"
+    data-bs-trigger="hover focus"
+    data-bs-placement="top"
+    data-bs-custom-class="ai-popover"
+    data-bs-title="AI usage disclosure"
+    data-bs-content="{{ $ai.popover_text }}"
+    aria-label="AI usage disclosure: {{ $ai.summary_text }}">
+    <i class="bi {{ $ai.prose.icon }}" aria-hidden="true"></i>
+    <span class="ai-badge__label">{{ $ai.prose.card_label }}</span>
+    {{- if not $compact }}
+      <span class="ai-pips" aria-hidden="true">
+        {{- range $ai.slots }}
+          {{- if .applicable }}
+            <span class="ai-pip ai-pip--{{ .level.tone }}"></span>
+          {{- else }}
+            <span class="ai-pip ai-pip--na"></span>
+          {{- end }}
+        {{- end }}
+      </span>
+    {{- end }}
+  </button>
+</div>
+{{- end -}}
