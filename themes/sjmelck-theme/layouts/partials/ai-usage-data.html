@@ -1,0 +1,106 @@
+{{- /*
+  Parses and validates `.Params.ai_usage` for a page against `data/ai_usage.yaml`.
+  Returns a map:
+    present:      bool
+    prose:        level map (with `key`)
+    entries:      slice of rated categories present on the page
+    slots:        slice of all categories in canonical order (`applicable` bool)
+    note:         optional free-text author note
+    summary_text: single-line summary for aria-label
+    popover_text: multi-line breakdown for popover content
+*/ -}}
+{{- $page := . -}}
+{{- $result := dict "present" false -}}
+{{- $config := hugo.Data.ai_usage -}}
+{{- $raw := $page.Params.ai_usage -}}
+
+{{- if and $raw $config -}}
+  {{- $source := cond (ne $page.File nil) $page.File.Path $page.Title -}}
+  {{- $valid := true -}}
+
+  {{- if not (reflect.IsMap $raw) -}}
+    {{- errorf "ai_usage in %q must be a YAML map with keys prose, code, assets, note" $source -}}
+    {{- $valid = false -}}
+  {{- end -}}
+
+  {{- if $valid -}}
+    {{- $levels := $config.levels -}}
+    {{- $validLevels := delimit $config.level_order ", " -}}
+    {{- $allowedKeys := slice "prose" "code" "assets" "note" -}}
+
+    {{- range $k, $_ := $raw -}}
+      {{- if not (in $allowedKeys (lower $k)) -}}
+        {{- errorf "Unknown key %q inside ai_usage in %q (allowed: %s)" $k $source (delimit $allowedKeys ", ") -}}
+        {{- $valid = false -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- $rawProse := index $raw "prose" -}}
+    {{- $proseKey := "" -}}
+    {{- $proseLevel := dict -}}
+    {{- if not $rawProse -}}
+      {{- errorf "ai_usage.prose is required in %q (valid values: %s)" $source $validLevels -}}
+      {{- $valid = false -}}
+    {{- else -}}
+      {{- $proseKey = lower (strings.TrimSpace (printf "%v" $rawProse)) -}}
+      {{- $proseLevel = index $levels $proseKey -}}
+      {{- if not $proseLevel -}}
+        {{- errorf "Invalid ai_usage.prose value %q in %q (valid values: %s)" $rawProse $source $validLevels -}}
+        {{- $valid = false -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- $entries := slice -}}
+    {{- $slots := slice -}}
+    {{- $summaryParts := slice -}}
+    {{- $popoverLines := slice -}}
+
+    {{- if $valid -}}
+      {{- range $cat := $config.categories -}}
+        {{- $val := index $raw $cat.key -}}
+        {{- $valStr := "" -}}
+        {{- if ne $val nil -}}
+          {{- $valStr = lower (strings.TrimSpace (printf "%v" $val)) -}}
+        {{- end -}}
+
+        {{- if and $valStr (ne $valStr "n/a") -}}
+          {{- $level := index $levels $valStr -}}
+          {{- if not $level -}}
+            {{- errorf "Invalid ai_usage.%s value %q in %q (valid values: %s, or omit / n/a)" $cat.key $val $source $validLevels -}}
+            {{- $valid = false -}}
+          {{- else -}}
+            {{- $entry := dict "category" $cat "level" $level "level_key" $valStr "applicable" true -}}
+            {{- $entries = $entries | append $entry -}}
+            {{- $slots = $slots | append $entry -}}
+            {{- $summaryParts = $summaryParts | append (printf "%s: %s" $cat.label $level.label) -}}
+            {{- $popoverLines = $popoverLines | append (printf "%s: %s" $cat.label $level.label) -}}
+          {{- end -}}
+        {{- else -}}
+          {{- $slots = $slots | append (dict "category" $cat "applicable" false) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- if $valid -}}
+      {{- $note := "" -}}
+      {{- with index $raw "note" -}}
+        {{- $note = strings.TrimSpace (printf "%v" .) -}}
+        {{- if $note -}}
+          {{- $popoverLines = $popoverLines | append (printf "Note: %s" $note) -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- $result = dict
+        "present" true
+        "prose" (merge $proseLevel (dict "key" $proseKey))
+        "entries" $entries
+        "slots" $slots
+        "note" $note
+        "summary_text" (delimit $summaryParts " · ")
+        "popover_text" (delimit $popoverLines "\n")
+      -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return $result -}}

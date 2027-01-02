@@ -1,0 +1,57 @@
+{{- /*
+  Expandable AI usage disclosure panel shown in the article header.
+*/ -}}
+{{- $ai := partial "ai-usage-data.html" . -}}
+{{- if $ai.present }}
+<details class="ai-disclosure ai-disclosure--{{ $ai.prose.tone }}">
+  <summary class="ai-disclosure__summary">
+    <span class="ai-disclosure__headline">
+      <span class="ai-pill ai-pill--{{ $ai.prose.tone }}">
+        <i class="bi {{ $ai.prose.icon }}" aria-hidden="true"></i>
+        <span>{{ $ai.prose.card_label }}</span>
+      </span>
+      <span class="ai-disclosure__chips" aria-label="{{ $ai.summary_text }}">
+        {{- range $ai.entries }}
+          <span class="ai-mini-chip">
+            <span class="ai-pip ai-pip--{{ .level.tone }}" aria-hidden="true"></span>
+            <span>{{ .category.short }}: {{ .level.short }}</span>
+          </span>
+        {{- end }}
+      </span>
+    </span>
+    <span class="ai-disclosure__toggle" aria-hidden="true">
+      <span>Details</span>
+      <i class="bi bi-chevron-down"></i>
+    </span>
+  </summary>
+
+  <div class="ai-disclosure__body">
+    <dl class="ai-disclosure__list">
+      {{- range $ai.entries }}
+        <div class="ai-disclosure__row">
+          <dt class="ai-disclosure__category">
+            <strong>{{ .category.label }}</strong>
+            <span>{{ .category.description }}</span>
+          </dt>
+          <dd class="ai-disclosure__value">
+            <span class="ai-pill ai-pill--{{ .level.tone }}">
+              <i class="bi {{ .level.icon }}" aria-hidden="true"></i>
+              <span>{{ .level.label }}</span>
+            </span>
+            <span class="ai-disclosure__level-desc">{{ .level.description }}</span>
+          </dd>
+        </div>
+      {{- end }}
+    </dl>
+
+    {{- with $ai.note }}
+      <p class="ai-disclosure__note"><strong>Author note:</strong> {{ . }}</p>
+    {{- end }}
+
+    <p class="ai-disclosure__footer">
+      Self-reported by the author.
+      <a href="{{ "about/ai-disclosure/" | relURL }}">How Sjmelck reports AI usage <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </p>
+  </div>
+</details>
+{{- end -}}

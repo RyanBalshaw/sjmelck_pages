@@ -1,6 +1,7 @@
 {{- $items := slice -}}
 {{- range where site.RegularPages "Section" "blog" -}}
-  {{- $items = $items | append (dict
+  {{- $ai := partial "ai-usage-data.html" . -}}
+  {{- $entry := dict
     "title" .Title
     "permalink" .RelPermalink
     "description" (.Description | default .Summary | plainify)
@@ -9,6 +10,26 @@
     "date" (.PublishDate.Format "2006-01-02")
     "readingTime" .ReadingTime
     "content" (.Plain | strings.Truncate 900)
-  ) -}}
+  -}}
+  {{- if $ai.present -}}
+    {{- $pips := slice -}}
+    {{- range $ai.slots -}}
+      {{- if .applicable -}}
+        {{- $pips = $pips | append .level.tone -}}
+      {{- else -}}
+        {{- $pips = $pips | append "na" -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $entry = merge $entry (dict "aiUsage" (dict
+      "proseKey" $ai.prose.key
+      "proseTone" $ai.prose.tone
+      "proseIcon" $ai.prose.icon
+      "proseLabel" $ai.prose.card_label
+      "summaryText" $ai.summary_text
+      "popoverText" $ai.popover_text
+      "pips" $pips
+    )) -}}
+  {{- end -}}
+  {{- $items = $items | append $entry -}}
 {{- end -}}
 {{- $items | jsonify -}}
