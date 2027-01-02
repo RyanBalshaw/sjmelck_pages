@@ -206,6 +206,16 @@ Markdown text! :v:
 {{< /reveal >}}
 ```
 
+## Agent rules
+
+See [`AGENTS.md`](AGENTS.md) for the blog post workflow, marimo notebook rules, and build checks that AI agents follow in this repository.
+
+Posts can declare AI involvement in an `ai_usage` front matter block. The file [`data/ai_usage.yaml`](data/ai_usage.yaml) defines four fields: `prose`, optional `code`, optional `assets`, and optional `note`. Allowed levels are `none`, `assisted`, `co-authored`, and `generated` (plus `n/a` or omission for `code` and `assets`).
+
+- Report AI involvement accurately in `ai_usage` when an AI tool helps write a post.
+- Do not invent `ai_usage` values for posts you did not write without author confirmation.
+- Human contributors own Sjmelck's editorial AI rules. AI agents must not author editorial policy pages on AI usage.
+
 ## Contributing
 
 If you'd like to contribute, please fork the repository and use a feature
