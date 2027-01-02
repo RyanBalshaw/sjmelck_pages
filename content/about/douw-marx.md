@@ -10,10 +10,9 @@ build:
   render: always
 ---
 
-<div class="profile-note" role="note">
-  <i class="bi bi-info-circle" aria-hidden="true"></i>
-  <p><strong>Note:</strong> This profile is a snapshot of Douw's work and may be out of date. For his latest bio, CV, and projects, visit his personal site at <a href="https://www.douwmarx.com/" target="_blank" rel="noopener noreferrer">douwmarx.com</a>.</p>
-</div>
+<p class="profile-archive__disclaimer" role="note">
+  <strong>Note:</strong> This profile is a snapshot of Douw's work and may be out of date. For his latest bio, CV, and projects, visit his personal site at <a href="https://www.douwmarx.com/" target="_blank" rel="noopener noreferrer">douwmarx.com</a>.
+</p>
 
 ### About
 
