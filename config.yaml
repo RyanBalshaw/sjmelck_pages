@@ -114,8 +114,11 @@ menu:
       pre: "<i class='bi bi-envelope-at socialIcon'></i>"
   douw_social:
     - identifier: 'description'
-      name: "Research associate at KU Leuven"
+      name: "AI safety researcher working on agentic evaluations and alignment"
       weight: 20
+    - name: Website
+      url: "https://www.douwmarx.com/"
+      pre: "<i class='bi bi-globe socialIcon'></i>"
     - name: Github
       url: "https://github.com/DouwMarx/"
       pre: "<i class='bi bi-github socialIcon'></i>"
